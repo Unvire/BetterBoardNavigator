@@ -4,10 +4,12 @@ import BoardCanvas from './components/canvas/BoardCanvas';
 import TopBar from './components/layout/TopBar';
 import LeftPanel from './components/panels/left/LeftPanel';
 import RightPanel from './components/panels/right/RightPanel';
-import { Layers, Cpu, AlertTriangle } from 'lucide-react';
+import { Layers, Cpu, AlertTriangle, Play } from 'lucide-react';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { useTranslation } from 'react-i18next';
 import HelpModal from './components/modals/HelpModal';
+import { useBoardWorker } from './hooks/useBoardWorker';
+import BomFilterToast from './components/layout/BomFilterToast';
 
 
 function App() {
@@ -17,6 +19,9 @@ function App() {
     boardData, isDarkMode,
     workerStatus, workerError
   } = useBoardStore();
+
+  const { status, loadDemo } = useBoardWorker();
+  const isBusy = status === 'loading_pyodide' || status === 'processing';
 
 
   useKeyboardShortcuts();
@@ -56,6 +61,19 @@ function App() {
             <p className={`text-lg transition-colors duration-500 ${isDarkMode ? 'text-slate-500' : 'text-slate-400'}`}>
               {`${t('main_screen.init_message')}`}
             </p>
+
+            <button
+              onClick={loadDemo}
+              disabled={isBusy}
+              className={`mt-6 px-5 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition-all shadow-sm border cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                isDarkMode
+                  ? 'bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 border-blue-500/40'
+                  : 'bg-blue-500 hover:bg-blue-600 text-white border-blue-600'
+              }`}
+            >
+              <Play size={16} />
+              {t('main_screen.load_demo')}
+            </button>
           </div>
         )}
       </div>
@@ -64,6 +82,7 @@ function App() {
       <TopBar/>
       {boardData && <LeftPanel/>}
       {boardData && <RightPanel />}
+      <BomFilterToast />
 
       {/* LAYER 2: LOADING OVERLAY */}
       {(workerStatus === 'loading_pyodide' || workerStatus === 'processing') && (
@@ -87,7 +106,7 @@ function App() {
         <div className="absolute bottom-6 right-6 z-50 max-w-sm bg-rose-500 text-white p-4 rounded-xl shadow-lg flex items-start gap-3 animate-in slide-in-from-bottom-5">
           <AlertTriangle size={24} className="shrink-0" />
           <div>
-            <h3 className="font-bold">{`${t('main_screen.parsing')}`}</h3>
+            <h3 className="font-bold">{`${t('main_screen.parsing_error')}`}</h3>
             <p className="text-sm opacity-90 mt-1">{workerError}</p>
           </div>
         </div>

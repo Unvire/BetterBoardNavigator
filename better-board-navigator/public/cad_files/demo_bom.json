@@ -1,0 +1,42 @@
+{
+  "C1": {
+    "partNumber": "CAP-0805-100N",
+    "description": "100nF 50V Capacitor"
+  },
+  "C2": {
+    "partNumber": "CAP-0805-100N",
+    "description": "100nF 50V Capacitor"
+  },
+  "CN1": {
+    "partNumber": "CONN-HDR-1X04",
+    "description": "3-Pin Male Header"
+  },
+  "CN2": {
+    "partNumber": "CONN-HDR-1X04",
+    "description": "2-Pin Male Header"
+  },
+  "Q1": {
+    "partNumber": "TR-SOT23-2N7002",
+    "description": "N-Channel MOSFET 60V 300mA"
+  },
+  "R1": {
+    "partNumber": "RES-0805-10K",
+    "description": "10kΩ 1% 0.125W Resistor"
+  },
+  "R2": {
+    "partNumber": "RES-0805-10K",
+    "description": "10kΩ 1% 0.125W Resistor"
+  },
+  "R3": {
+    "partNumber": "RES-0805-10K",
+    "description": "10kΩ 1% 0.125W Resistor"
+  },
+  "R4": {
+    "partNumber": "RES-0805-1K",
+    "description": "1kΩ 1% 0.125W Resistor"
+  },
+  "R5": {
+    "partNumber": "RES-0805-1K",
+    "description": "1kΩ 1% 0.125W Resistor"
+  }
+}

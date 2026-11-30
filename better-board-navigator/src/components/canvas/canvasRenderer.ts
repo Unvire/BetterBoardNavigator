@@ -227,7 +227,7 @@ export const renderBoard = (options: RenderOptions) => {
 
   Object.entries(boardData.components).forEach(([compName, comp]) => {
     if (options.hiddenComponents.has(compName)) return;
-    if (options.hideUnassignedPNs && (!options.partNumbers || !options.partNumbers[compName])) return;
+    if (options.hideUnassignedPNs && (!options.partNumbers || !options.partNumbers[compName]?.partNumber)) return;
 
     const isOnCurrentSide = comp.side === currentSide;
     const isTH = comp.mountingType === 'TH';

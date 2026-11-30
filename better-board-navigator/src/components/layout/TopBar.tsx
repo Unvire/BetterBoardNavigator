@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useMemo } from 'react';
 import { useBoardStore } from '../../store/boardStore';
 import { 
   Upload, FlipHorizontal, RotateCw, RotateCcw, HelpCircle, Database,
@@ -35,6 +35,13 @@ export default function TopBar() {
   const { status, processFiles } = useBoardWorker(); 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const bomInputRef = useRef<HTMLInputElement>(null);
+
+  const unassignedCount = useMemo(() => {
+    if (!boardData || !partNumbers) return 0;
+    return Object.keys(boardData.components).filter(
+      (name) => !partNumbers[name]?.partNumber
+    ).length;
+  }, [boardData, partNumbers]);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
@@ -168,13 +175,18 @@ export default function TopBar() {
         <button 
           onClick={toggleHideUnassignedPNs}
           disabled={!boardData || !partNumbers}
-          className={`${actionBtnClass} ${(!boardData || !partNumbers) ? 'opacity-50 cursor-not-allowed' : ''}`}
+          className={`relative ${actionBtnClass} ${(!boardData || !partNumbers) ? 'opacity-50 cursor-not-allowed' : ''}`}
           title={`${t('topbar.hide_comps_no_bom')}`}
         >
           {hideUnassignedPNs 
             ? <EyeOff size={20} className="text-cyan-500" /> 
             : <Eye size={20} />
           }
+          {hideUnassignedPNs && unassignedCount > 0 && (
+            <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full text-[10px] font-bold flex items-center justify-center bg-slate-700 text-slate-200 dark:bg-slate-600">
+              {unassignedCount}
+            </span>
+          )}
         </button>
         
         <div className="w-px h-6 bg-slate-300 dark:bg-slate-600 mx-2"></div>

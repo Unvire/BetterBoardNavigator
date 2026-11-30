@@ -4,7 +4,13 @@
     "init_pyodide": "Inicjalizacja Pyodide...",
     "parsing_cad_files": "Parsowanie schematów...",
     "waiting": "Proszę czekać...",
-    "parsing error": "Błąd przetwarzania"
+    "parsing_error": "Błąd przetwarzania",
+    "load_demo": "Załaduj projekt demo"
+  },
+  "bom_toast": {
+      "hidden_info": "Ukryto {{count}} bez Part Number",
+      "show_all": "Pokaż",
+      "dismiss": "Zamknij"
   },
   "topbar": {
     "toggle_sidebar": "Pokaż/ukryj panel",
@@ -82,6 +88,8 @@
       "rotate_ccw": "Obróć w lewo",
       "labels": "Pokaż/ukryj etykiety",
       "clear_selection": "Wyczyść zaznaczenie / Zamknij panele"
-    }
+    },
+    "demo_hint": "Chcesz przetestować aplikację bez własnego pliku CAD?",
+    "load_demo": "Załaduj Demo"
   }
 }

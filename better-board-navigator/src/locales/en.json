@@ -4,7 +4,13 @@
     "init_pyodide": "Initializing Pyodide...",
     "parsing_cad_files": "Processing schematic file...",
     "waiting": "Please wait...",
-    "parsing error": "Processing files error"
+    "parsing_error": "Processing files error",
+    "load_demo": "Load Demo Board"
+  },
+  "bom_toast": {
+      "hidden_info": "{{count}} hidden (no Part Number)",
+      "show_all": "Show",
+      "dismiss": "Dismiss"
   },
   "init_screen": {
     "init_message": "Initializing 2D environment..."
@@ -84,6 +90,8 @@
       "rotate_ccw": "Rotate Counter-Clockwise",
       "labels": "Toggle component labels",
       "clear_selection": "Clear selection / Close panels"
-    }
+    },
+    "demo_hint": "Want to test the app without your own CAD file?",
+    "load_demo": "Load Demo"
   }
 }

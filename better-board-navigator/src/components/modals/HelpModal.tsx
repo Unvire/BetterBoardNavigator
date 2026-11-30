@@ -1,12 +1,16 @@
 import { useEffect } from 'react';
 import { useBoardStore } from '../../store/boardStore';
-import { X, Mouse, Keyboard } from 'lucide-react';
+import { X, Mouse, Keyboard, Play } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useBoardWorker } from '../../hooks/useBoardWorker';
 
 
 export default function HelpModal() {
   const { t } = useTranslation();
   const { isHelpOpen, toggleHelp, isDarkMode } = useBoardStore();
+
+  const { status, loadDemo } = useBoardWorker();
+  const isBusy = status === 'loading_pyodide' || status === 'processing';
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -20,6 +24,11 @@ export default function HelpModal() {
   }, [isHelpOpen, toggleHelp]);
 
   if (!isHelpOpen) return null;
+
+  const handleLoadDemo = () => {
+    toggleHelp();
+    loadDemo();
+  };
 
   const kbdClass = `inline-block px-1.5 py-0.5 mx-0.5 text-[11px] font-mono font-bold border rounded shadow-sm ${
     isDarkMode ? 'bg-slate-800 border-slate-600 text-slate-200' : 'bg-slate-100 border-slate-300 text-slate-700'
@@ -84,6 +93,27 @@ export default function HelpModal() {
             </div>
           </section>
 
+        </div>
+
+        {/* FOOTER: DEMO */}
+        <div className={`flex items-center justify-between gap-4 px-6 py-4 border-t border-inherit shrink-0 ${
+          isDarkMode ? 'bg-slate-800/40' : 'bg-slate-50'
+        }`}>
+          <p className="text-xs opacity-75">
+            {t('help.demo_hint')}
+          </p>
+          <button
+            onClick={handleLoadDemo}
+            disabled={isBusy}
+            className={`px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shrink-0 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+              isDarkMode
+                ? 'bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40'
+                : 'bg-cyan-600 hover:bg-cyan-700 text-white'
+            }`}
+          >
+            <Play size={15} />
+            {t('help.load_demo')}
+          </button>
         </div>
       </div>
     </div>
