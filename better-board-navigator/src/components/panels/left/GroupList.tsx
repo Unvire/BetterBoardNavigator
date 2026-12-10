@@ -2,17 +2,24 @@ import { useMemo } from 'react';
 import { useBoardStore } from '../../../store/boardStore';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { isHiddenByBomFilter } from '../../../utils/boardUtils';
 
 export default function GroupList({ searchQuery }: { searchQuery: string }) {
   const { t } = useTranslation();
-  const { boardData, isDarkMode, highlightedPrefix, setHighlightedPrefix } = useBoardStore();
+  const {
+    boardData, isDarkMode, highlightedPrefix, setHighlightedPrefix,
+    hideUnassignedPNs, partNumbers
+  } = useBoardStore();
+
 
   const groups = useMemo(() => {
     if (!boardData) return [];
     
     const counts: Record<string, number> = {};
     
-    Object.keys(boardData.components).forEach(name => {
+    Object.entries(boardData.components).forEach(([name, comp]) => {
+      if (isHiddenByBomFilter(name, comp, hideUnassignedPNs, partNumbers)) return;
+
       const match = name.match(/^[a-zA-Z]+/);
       const prefix = match ? match[0].toUpperCase() : '#';
       counts[prefix] = (counts[prefix] || 0) + 1;
@@ -23,7 +30,7 @@ export default function GroupList({ searchQuery }: { searchQuery: string }) {
     return Object.entries(counts)
       .filter(([prefix]) => prefix.toLowerCase().includes(q))
       .sort((a, b) => a[0].localeCompare(b[0]));
-  }, [boardData, searchQuery]);
+  }, [boardData, searchQuery, hideUnassignedPNs, partNumbers]);
 
 
   if (groups.length === 0) {

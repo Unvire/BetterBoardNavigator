@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { BoardData, ShapeData } from '../types/board';
 import { useBoardStore } from '../store/boardStore';
+import { isHiddenByBomFilter } from '../utils/boardUtils';
 
 export interface Hitbox {
   name: string;
@@ -14,6 +15,8 @@ export function useBoardGeometry(boardData: BoardData | null, currentSide: 'T' |
   const hideUnassignedPNs = useBoardStore(state => state.hideUnassignedPNs);
   const hiddenComponents = useBoardStore(state => state.hiddenComponents);
   const partNumbers = useBoardStore(state => state.partNumbers);
+  const selectedComponents = useBoardStore(state => state.selectedComponents);
+  const inspectedComponents = useBoardStore(state => state.inspectedComponents);
 
   // 1. Calculating center of board
   const { boardCenterX,  boardCenterY } = useMemo(() => {
@@ -60,7 +63,12 @@ export function useBoardGeometry(boardData: BoardData | null, currentSide: 'T' |
     
     Object.entries(boardData.components).forEach(([name, comp]) => {
       if (hiddenComponents.has(name)) return;
-      if (hideUnassignedPNs && (!partNumbers || !partNumbers[name]?.partNumber)) return;
+      if (
+        isHiddenByBomFilter(name, comp, hideUnassignedPNs, partNumbers, {
+          selected: selectedComponents,
+          inspected: inspectedComponents
+        })
+      ) return;
 
       if (comp.side !== currentSide && comp.mountingType !== 'TH') return;
 
@@ -93,7 +101,7 @@ export function useBoardGeometry(boardData: BoardData | null, currentSide: 'T' |
     });
 
     return boxes;
-  }, [boardData, currentSide, hideUnassignedPNs, hiddenComponents, partNumbers]);
+  }, [boardData, currentSide, hideUnassignedPNs, hiddenComponents, partNumbers, selectedComponents, inspectedComponents]);
 
   return { boardCenterX, boardCenterY, componentHitboxes };
 }

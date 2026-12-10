@@ -8,6 +8,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useBoardWorker } from '../../hooks/useBoardWorker';
 import LanguageSelector from './LanguageSelector';
+import { isHiddenByBomFilter } from '../../utils/boardUtils';
 
 
 
@@ -38,8 +39,8 @@ export default function TopBar() {
 
   const unassignedCount = useMemo(() => {
     if (!boardData || !partNumbers) return 0;
-    return Object.keys(boardData.components).filter(
-      (name) => !partNumbers[name]?.partNumber
+    return Object.entries(boardData.components).filter(([name, comp]) =>
+      isHiddenByBomFilter(name, comp, true, partNumbers)
     ).length;
   }, [boardData, partNumbers]);
 

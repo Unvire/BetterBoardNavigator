@@ -29,14 +29,24 @@ function App() {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        const state = useBoardStore.getState();
-        
-        if (state.inspectedComponents.length > 0) {
-          state.setInspectedComponents([]);
-        } else if (state.selectedNet || state.selectedComponents.size > 0 || state.highlightedPrefix) {
-          state.clearSelection();
-        }
+      if (e.key !== 'Escape') return;
+      const state = useBoardStore.getState();
+
+      if (state.isHelpOpen) return;
+
+      // 1. Blue highlights
+      if (
+        state.inspectedComponents.length > 0 ||
+        state.highlightedPrefix ||
+        state.highlightedPartNumber
+      ) {
+        state.setInspectedComponents([]);
+      // 2. Violet highlights
+      } else if (state.selectedNet) {
+        state.selectNet(null);
+      // 3. Red highlights
+      } else if (state.selectedComponents.size > 0) {
+        state.selectComponents([]);
       }
     };
     

@@ -7,6 +7,7 @@ import NetList from './NetList';
 import GroupList from './GroupList';
 import { useTranslation } from 'react-i18next';
 import PartNumberList from './PartNumberList';
+import { isHiddenByBomFilter } from '../../../utils/boardUtils';
 
 export default function LeftPanel() {
   const { t } = useTranslation();
@@ -36,7 +37,7 @@ export default function LeftPanel() {
     if (!boardData) return [];
     const nets = new Set<string>();
     Object.entries(boardData.components).forEach(([compName, comp]) => {
-      if (hideUnassignedPNs && (!partNumbers || !partNumbers[compName]?.partNumber)) return;
+      if (isHiddenByBomFilter(compName, comp, hideUnassignedPNs, partNumbers)) return;
       
       if (comp.pins) {
         Object.values(comp.pins).forEach(pin => {
@@ -55,10 +56,10 @@ export default function LeftPanel() {
     const visible: string[] = [];
     const hidden: string[] = [];
 
-    Object.keys(boardData.components).forEach(name => {
+    Object.entries(boardData.components).forEach(([name, comp]) => {
       if (!name.toLowerCase().includes(q)) return;
       
-      if (hideUnassignedPNs && (!partNumbers || !partNumbers[name]?.partNumber)) return;
+      if (isHiddenByBomFilter(name, comp, hideUnassignedPNs, partNumbers)) return;
       
       if (hiddenComponents.has(name)) hidden.push(name);
       else visible.push(name);

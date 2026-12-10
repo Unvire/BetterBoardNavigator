@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useBoardStore } from '../../store/boardStore';
 import { EyeOff, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { isHiddenByBomFilter } from '../../utils/boardUtils';
 
 const AUTO_HIDE_MS = 6000;
 
@@ -24,8 +25,8 @@ export default function BomFilterToast() {
 
   const unassignedCount = useMemo(() => {
     if (!boardData || !partNumbers) return 0;
-    return Object.keys(boardData.components).filter(
-      (name) => !partNumbers[name]?.partNumber
+    return Object.entries(boardData.components).filter(([name, comp]) =>
+      isHiddenByBomFilter(name, comp, true, partNumbers)
     ).length;
   }, [boardData, partNumbers]);
 

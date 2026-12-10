@@ -1,6 +1,7 @@
 import type { BoardData, ShapeData } from '../../types/board';
 import type { Hitbox } from '../../hooks/useBoardGeometry';
 import type { BOMItem } from '../../store/boardStore';
+import { isHiddenByBomFilter } from '../../utils/boardUtils';
 
 export interface RenderOptions {
   ctx: CanvasRenderingContext2D;
@@ -227,7 +228,12 @@ export const renderBoard = (options: RenderOptions) => {
 
   Object.entries(boardData.components).forEach(([compName, comp]) => {
     if (options.hiddenComponents.has(compName)) return;
-    if (options.hideUnassignedPNs && (!options.partNumbers || !options.partNumbers[compName]?.partNumber)) return;
+    if (
+      isHiddenByBomFilter(compName, comp, options.hideUnassignedPNs, options.partNumbers, {
+        selected: selectedComponents,
+        inspected: inspectedComponents
+      })
+    ) return;
 
     const isOnCurrentSide = comp.side === currentSide;
     const isTH = comp.mountingType === 'TH';
