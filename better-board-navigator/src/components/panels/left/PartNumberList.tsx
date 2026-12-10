@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useEffect, useRef } from 'react';
 import { useBoardStore } from '../../../store/boardStore';
 import { X, Eye, EyeOff } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +14,17 @@ export default function PartNumberList({ searchQuery }: PartNumberListProps) {
     partNumbers, isDarkMode, highlightedPartNumber, setHighlightedPartNumber,
     hiddenComponents, toggleComponentVisibility, setInspectedComponents, triggerFocus
   } = useBoardStore();
+
+  const selectedPnRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (highlightedPartNumber) {
+      const timer = setTimeout(() => {
+        selectedPnRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+      return () => clearTimeout(timer);
+    }
+  }, [highlightedPartNumber]);
 
   // [{ pn: "PN1", comps: ["R1", "R2"] }]
   const groupedBom = useMemo(() => {
@@ -52,7 +63,11 @@ export default function PartNumberList({ searchQuery }: PartNumberListProps) {
         const isSelected = highlightedPartNumber === pn;
 
         return (
-          <div key={pn} className="flex flex-col gap-0.5">
+          <div
+            key={pn}
+            className="flex flex-col gap-0.5"
+            ref={isSelected ? selectedPnRef : null}
+          >
             <li 
               onClick={() => setHighlightedPartNumber(isSelected ? null : pn)}
               className={`px-3 py-2 rounded-md cursor-pointer transition-all flex items-start justify-between border ${
