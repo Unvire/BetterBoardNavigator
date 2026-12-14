@@ -90,6 +90,7 @@
       "clear_selection": "Wyczyść zaznaczenie / Zamknij panele"
     },
     "demo_hint": "Chcesz przetestować aplikację bez własnego pliku CAD?",
-    "load_demo": "Załaduj Demo"
+    "load_demo": "Załaduj Demo",
+    "author": "Autor"
   }
 }

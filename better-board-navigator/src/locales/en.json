@@ -92,6 +92,7 @@
       "clear_selection": "Clear selection / Close panels"
     },
     "demo_hint": "Want to test the app without your own CAD file?",
-    "load_demo": "Load Demo"
+    "load_demo": "Load Demo",
+    "author": "Author"
   }
 }

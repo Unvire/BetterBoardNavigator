@@ -95,26 +95,38 @@ export default function HelpModal() {
 
         </div>
 
-        {/* FOOTER: DEMO */}
-        <div className={`flex items-center justify-between gap-4 px-6 py-4 border-t border-inherit shrink-0 ${
+        {/* FOOTER: DEMO + AUTHOR */}
+        <div className={`px-6 border-t border-inherit shrink-0 ${
           isDarkMode ? 'bg-slate-800/40' : 'bg-slate-50'
         }`}>
-          <p className="text-xs opacity-75">
-            {t('help.demo_hint')}
-          </p>
-          <button
-            onClick={handleLoadDemo}
-            disabled={isBusy}
-            className={`px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shrink-0 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
-              isDarkMode
-                ? 'bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40'
-                : 'bg-cyan-600 hover:bg-cyan-700 text-white'
-            }`}
-          >
-            <Play size={15} />
-            {t('help.load_demo')}
-          </button>
+          <div className="py-3.5 flex items-center justify-between gap-4">
+            <p className="text-xs opacity-75">
+              {t('help.demo_hint')}
+            </p>
+            <button
+              onClick={handleLoadDemo}
+              disabled={isBusy}
+              className={`px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shrink-0 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                isDarkMode
+                  ? 'bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40'
+                  : 'bg-cyan-600 hover:bg-cyan-700 text-white'
+              }`}
+            >
+              <Play size={15} />
+              {t('help.load_demo')}
+            </button>
+          </div>
+
+          <div className={`py-2.5 border-t flex items-center justify-between text-[11px] opacity-60 ${
+            isDarkMode ? 'border-slate-700/50' : 'border-slate-200/80'
+          }`}>
+            <span>Better Board Navigator</span>
+            <span>
+              {t('help.author')}: <span className="font-medium">Unvire</span>
+            </span>
+          </div>
         </div>
+
       </div>
     </div>
   );
